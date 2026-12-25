@@ -5,7 +5,7 @@
 This change adds a destructive action intent for irreversible or high-risk actions. `.button-destructive` modifies an explicit filled primary, tonal, elevated, outlined, text, neutral text, or icon shape. Shape controls the button's emphasis and structure; destructive controls intent and color. Destructive action colors are semantic and theme-aware, with explicit filled and container interaction roles across the default and earth appearances.
 
 - Ticket: Not provided.
-- Pull request: Not created.
+- Pull request: [#26](https://github.com/robanderson513/design-system/pull/26).
 
 ### Files changed
 
