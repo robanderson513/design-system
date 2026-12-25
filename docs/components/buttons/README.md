@@ -10,6 +10,9 @@ Use the native `<button>` element for actions. `.button` is a complete baseline 
 
 ```html
 <button class="button button-primary" type="button">Save</button>
+<button class="button-primary button-destructive" type="button">Delete</button>
+<button class="button-secondary button-destructive" type="button">Remove access</button>
+<button class="button-text button-destructive" type="button">Delete draft</button>
 <button class="button-tonal" type="button">Add to cart</button>
 <button class="button-elevated" type="button">Explore</button>
 <button class="button button-secondary" type="button">Cancel</button>
@@ -25,6 +28,7 @@ Variant classes also include the shared base styles, so they can be used without
 - All button variants use the shared control radius, currently 8px.
 - `.button` is the baseline neutral action, with shared spacing, typography, border, surface, hover, and pressed treatments.
 - `.button-primary` is the filled, highest-emphasis action. Its default fill, hover fill, and foreground come from `color.action.primary`.
+- `.button-destructive` is an intent modifier for irreversible or high-risk operations. It uses the dedicated `color.action.destructive` roles rather than status or generic interaction-state colors. Combine it with `.button-primary`, `.button-tonal`, `.button-elevated`, `.button-secondary`, `.button-text`, `.button-text-neutral`, or `.button-icon` to select the button shape and emphasis.
 - `.button-tonal` is a contained, lower-emphasis action than primary, using dedicated tonal container and foreground roles.
 - `.button-elevated` is a surface button with a subtle shadow; use it when the action needs separation from its background without primary-level emphasis.
 - `.button-secondary` is the outlined, medium-emphasis alternative: a flat surface-colored button with a border, using the active theme's surface, text, border, and interaction-state roles.
@@ -37,6 +41,8 @@ Variant classes also include the shared base styles, so they can be used without
 Choose the style by the action's importance and the surrounding surface, not by the action's wording or the theme's accent color:
 
 - Use **filled primary** for the screen or region's main call to action, such as Save or Continue. Usually give a group of related actions one primary button so its priority is clear.
+- Use **filled destructive** for irreversible or high-risk actions such as Delete or Remove. Pair it with an explicit action label, keep the safer exit readily available, and use confirmation when the operation cannot be undone.
+- Use **tonal, elevated, outlined, or text destructive** when the same risk needs less emphasis than a filled action. Elevated destructive keeps its subtle neutral border and shadow so elevation remains the defining treatment; only the outlined variant uses a destructive border by default. The neutral text modifier follows the same red intent while preserving its text-button shape. Use an icon-only destructive action only when the icon is familiar and its accessible name explicitly states the operation.
 - Use **filled tonal** for an important supporting action that should remain visibly contained but not compete with the main action.
 - Use **elevated** when a button needs stronger separation from a surface behind it. Prefer the primary or tonal variant when emphasis, rather than surface contrast, is the reason for adding visual weight.
 - Use **outlined secondary** for a visible alternative action that should be easy to find but remain subordinate to the primary action.
@@ -49,7 +55,7 @@ Do not use multiple high-emphasis buttons in the same action group unless the ac
 
 Theme selection is independent of button classes. `data-theme` selects light or dark semantic variables; `data-palette="earth"` replaces the corresponding theme roles. Button CSS must reference the public semantic variables, not primitive palette colors.
 
-Use variant-specific action tokens when they exist. `.button-primary` uses its action default, hover, and text tokens. `.button-tonal` uses its theme-defined container, hover, pressed, and text roles; do not substitute selected-state or generic neutral-state tokens. `.button`, `.button-secondary`, and text buttons use neutral interaction-state roles. These generic roles must not replace a filled action's variant-specific color. `color.action.secondary` remains available to consumers that intentionally need a second filled action, but the shared secondary button is outlined by default. Icon hover uses the subtle surface role.
+Use variant-specific action tokens when they exist. `.button-primary` uses its action default, hover, and text tokens. `.button-destructive` modifies an explicit shape class and uses dedicated filled and container state roles so every red treatment remains accessible across light and dark appearances. `.button-tonal` uses its theme-defined container, hover, pressed, and text roles; do not substitute selected-state or generic neutral-state tokens. `.button`, `.button-secondary`, and text buttons use neutral interaction-state roles. These generic roles must not replace a filled action's variant-specific color. `color.action.secondary` remains available to consumers that intentionally need a second filled action, but the shared secondary button is outlined by default. Icon hover uses the subtle surface role.
 
 Disabled styles use the shared disabled foreground, surface, and border roles and apply to both native `disabled` and `aria-disabled="true"`. Text and icon buttons remain transparent, and disabled elevated buttons lose their shadow so the disabled treatment does not change their variant shape or imply extra emphasis. `aria-disabled` only changes presentation; application code must also prevent activation. Buttons receive the shared focus ring on `:focus-visible`, so keyboard focus remains visible without requiring an extra utility class.
 
@@ -60,6 +66,7 @@ The baseline theme supplies usable values by default; setting `data-theme` or `d
 - Keep native button behavior and set an explicit `type` when the button is inside a form.
 - Provide visible text or an accessible name for icon-only buttons.
 - Preserve visible keyboard focus and native/ARIA disabled semantics.
+- Do not communicate destructive intent with red alone; use an explicit verb in the visible label and confirm consequential operations when appropriate.
 - Verify contrast for the chosen theme and palette, especially for disabled controls and interactive states.
 
 ## References
