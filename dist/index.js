@@ -28,6 +28,16 @@ const lightTheme = {
       hover: '#171717',
       text: '#fafafa'
     },
+    destructive: {
+      default: '#dc2626',
+      hover: '#b91c1c',
+      pressed: '#991b1b',
+      text: '#fafafa',
+      container: '#fef2f2',
+      containerHover: '#fee2e2',
+      containerPressed: '#fecaca',
+      foreground: '#991b1b'
+    },
     tonal: {
       container: '#f5f5f5',
       hover: '#e5e5e5',
@@ -92,6 +102,16 @@ const darkTheme = {
       hover: '#fafafa',
       text: '#0a0a0a'
     },
+    destructive: {
+      default: '#f87171',
+      hover: '#fca5a5',
+      pressed: '#fecaca',
+      text: '#0a0a0a',
+      container: '#450a0a',
+      containerHover: '#7f1d1d',
+      containerPressed: '#991b1b',
+      foreground: '#fecaca'
+    },
     tonal: {
       container: '#262626',
       hover: '#404040',
@@ -136,6 +156,7 @@ const earthLightTheme = {
   action: {
     primary: { default: '#4D674F', hover: '#3B503D', text: '#fafafa' },
     secondary: { default: '#754432', hover: '#573326', text: '#fafafa' },
+    destructive: { default: '#dc2626', hover: '#b91c1c', pressed: '#991b1b', text: '#fafafa', container: '#fef2f2', containerHover: '#fee2e2', containerPressed: '#fecaca', foreground: '#991b1b' },
     tonal: { container: '#F0E1D6', hover: '#E5CFC0', pressed: '#D5B6A3', text: '#302620' }
   },
   state: {
@@ -155,6 +176,7 @@ const earthDarkTheme = {
   action: {
     primary: { default: '#B0C3AB', hover: '#CCD9C8', text: '#2B3B2D' },
     secondary: { default: '#DDB09A', hover: '#EACDBD', text: '#302620' },
+    destructive: { default: '#f87171', hover: '#fca5a5', pressed: '#fecaca', text: '#0a0a0a', container: '#450a0a', containerHover: '#7f1d1d', containerPressed: '#991b1b', foreground: '#fecaca' },
     tonal: { container: '#49372F', hover: '#694D3F', pressed: '#87644F', text: '#F7EDE6' }
   },
   state: {

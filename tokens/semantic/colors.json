@@ -35,6 +35,16 @@
             "hover": { "$value": "{color.neutral.900}" },
             "text": { "$value": "{color.neutral.50}" }
           },
+          "destructive": {
+            "default": { "$value": "{color.red.600}" },
+            "hover": { "$value": "{color.red.700}" },
+            "pressed": { "$value": "{color.red.800}" },
+            "text": { "$value": "{color.neutral.50}" },
+            "container": { "$value": "{color.red.50}" },
+            "containerHover": { "$value": "{color.red.100}" },
+            "containerPressed": { "$value": "{color.red.200}" },
+            "foreground": { "$value": "{color.red.800}" }
+          },
           "tonal": {
             "container": { "$value": "{color.neutral.100}" },
             "hover": { "$value": "{color.neutral.200}" },
@@ -117,6 +127,16 @@
             "default": { "$value": "{color.neutral.300}" },
             "hover": { "$value": "{color.neutral.50}" },
             "text": { "$value": "{color.neutral.950}" }
+          },
+          "destructive": {
+            "default": { "$value": "{color.red.400}" },
+            "hover": { "$value": "{color.red.300}" },
+            "pressed": { "$value": "{color.red.200}" },
+            "text": { "$value": "{color.neutral.950}" },
+            "container": { "$value": "{color.red.950}" },
+            "containerHover": { "$value": "{color.red.900}" },
+            "containerPressed": { "$value": "{color.red.800}" },
+            "foreground": { "$value": "{color.red.200}" }
           },
           "tonal": {
             "container": { "$value": "{color.neutral.800}" },
@@ -205,6 +225,16 @@
               "hover": { "$value": "{color.terracotta.900}" },
               "text": { "$value": "{color.neutral.50}" }
             },
+            "destructive": {
+              "default": { "$value": "{color.theme.light.action.destructive.default}" },
+              "hover": { "$value": "{color.theme.light.action.destructive.hover}" },
+              "pressed": { "$value": "{color.theme.light.action.destructive.pressed}" },
+              "text": { "$value": "{color.theme.light.action.destructive.text}" },
+              "container": { "$value": "{color.theme.light.action.destructive.container}" },
+              "containerHover": { "$value": "{color.theme.light.action.destructive.containerHover}" },
+              "containerPressed": { "$value": "{color.theme.light.action.destructive.containerPressed}" },
+              "foreground": { "$value": "{color.theme.light.action.destructive.foreground}" }
+            },
             "tonal": {
               "container": { "$value": "{color.clay.100}" },
               "hover": { "$value": "{color.clay.200}" },
@@ -261,6 +291,16 @@
               "hover": { "$value": "{color.terracotta.200}" },
               "text": { "$value": "{color.clay.900}" }
             },
+            "destructive": {
+              "default": { "$value": "{color.theme.dark.action.destructive.default}" },
+              "hover": { "$value": "{color.theme.dark.action.destructive.hover}" },
+              "pressed": { "$value": "{color.theme.dark.action.destructive.pressed}" },
+              "text": { "$value": "{color.theme.dark.action.destructive.text}" },
+              "container": { "$value": "{color.theme.dark.action.destructive.container}" },
+              "containerHover": { "$value": "{color.theme.dark.action.destructive.containerHover}" },
+              "containerPressed": { "$value": "{color.theme.dark.action.destructive.containerPressed}" },
+              "foreground": { "$value": "{color.theme.dark.action.destructive.foreground}" }
+            },
             "tonal": {
               "container": { "$value": "{color.clay.800}" },
               "hover": { "$value": "{color.clay.700}" },
@@ -312,6 +352,16 @@
       "secondary": {
         "default": { "$value": "{color.theme.light.action.secondary.default}" },
         "hover": { "$value": "{color.theme.light.action.secondary.hover}" }
+      },
+      "destructive": {
+        "default": { "$value": "{color.theme.light.action.destructive.default}" },
+        "hover": { "$value": "{color.theme.light.action.destructive.hover}" },
+        "pressed": { "$value": "{color.theme.light.action.destructive.pressed}" },
+        "text": { "$value": "{color.theme.light.action.destructive.text}" },
+        "container": { "$value": "{color.theme.light.action.destructive.container}" },
+        "containerHover": { "$value": "{color.theme.light.action.destructive.containerHover}" },
+        "containerPressed": { "$value": "{color.theme.light.action.destructive.containerPressed}" },
+        "foreground": { "$value": "{color.theme.light.action.destructive.foreground}" }
       },
       "tonal": {
         "container": { "$value": "{color.theme.light.action.tonal.container}" },

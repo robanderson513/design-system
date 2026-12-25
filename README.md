@@ -108,7 +108,7 @@ For the default brand, add only `data-theme="dark"` to the document or a contain
 
 ### Button styles
 
-The shared stylesheet provides baseline, filled (`.button-primary`), tonal, elevated, outlined (`.button-secondary`), primary-colored text, neutral text (`.button-text-neutral`), and icon-only button styles that resolve through the active theme and palette. See [button guidance](docs/components/buttons/README.md) for variant and interaction-state rules, and [the button preview](docs/components/buttons/preview.html) to view the constructed buttons.
+The shared stylesheet provides baseline, filled primary (`.button-primary`), tonal, elevated, outlined (`.button-secondary`), text, and icon-only button shapes that resolve through the active theme and palette. Combine `.button-destructive` with any of those shapes to apply destructive intent at the corresponding emphasis level. See [button guidance](docs/components/buttons/README.md) for variant and interaction-state rules, and [the button preview](docs/components/buttons/preview.html) to view the constructed buttons.
 
 For agent-assisted implementation, start with the [consumer guide](AGENTS.md). Browse the [documentation index](docs/README.md) for the Colors, Buttons, and Forms sections.
 

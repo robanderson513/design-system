@@ -605,6 +605,72 @@
   background: var(--color-state-pressed-surface);
 }
 
+.button-primary.button-destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-default);
+  color: var(--color-action-destructive-text);
+}
+
+.button-primary.button-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-hover);
+}
+
+.button-primary.button-destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-pressed);
+}
+
+.button-tonal.button-destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-container);
+  color: var(--color-action-destructive-foreground);
+}
+
+.button-tonal.button-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerHover);
+}
+
+.button-tonal.button-destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerPressed);
+}
+
+.button-elevated.button-destructive:not(:disabled):not([aria-disabled="true"]),
+.button-secondary.button-destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-surface-default);
+  color: var(--color-action-destructive-foreground);
+}
+
+.button-elevated.button-destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.button-secondary.button-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerHover);
+  border-color: var(--color-action-destructive-default);
+}
+
+.button-elevated.button-destructive:active:not(:disabled):not([aria-disabled="true"]),
+.button-secondary.button-destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerPressed);
+}
+
+.button-secondary.button-destructive:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--color-action-destructive-default);
+}
+
+.button-text.button-destructive:not(:disabled):not([aria-disabled="true"]),
+.button-text-neutral.button-destructive:not(:disabled):not([aria-disabled="true"]),
+.button-icon.button-destructive:not(:disabled):not([aria-disabled="true"]) {
+  background: transparent;
+  color: var(--color-action-destructive-foreground);
+}
+
+.button-text.button-destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.button-text-neutral.button-destructive:hover:not(:disabled):not([aria-disabled="true"]),
+.button-icon.button-destructive:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerHover);
+}
+
+.button-text.button-destructive:active:not(:disabled):not([aria-disabled="true"]),
+.button-text-neutral.button-destructive:active:not(:disabled):not([aria-disabled="true"]),
+.button-icon.button-destructive:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-action-destructive-containerPressed);
+}
+
 .button-icon:disabled,
 .button-icon[aria-disabled="true"],
 .button-text:disabled,

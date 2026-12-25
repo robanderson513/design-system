@@ -184,6 +184,58 @@ test('earth palette action text and body text meet WCAG AA contrast in both appe
   }
 });
 
+test('destructive action tokens and button states resolve across all themes', () => {
+  const themes = [
+    colors.color.theme.light,
+    colors.color.theme.dark,
+    colors.color.palette.earth.light,
+    colors.color.palette.earth.dark
+  ];
+  const exports = [
+    tokens.color.theme.light,
+    tokens.color.theme.dark,
+    tokens.color.palette.earth.light,
+    tokens.color.palette.earth.dark
+  ];
+  for (let index = 0; index < themes.length; index += 1) {
+    const destructive = themes[index].action.destructive;
+    const exported = exports[index].action.destructive;
+    for (const state of ['default', 'hover', 'pressed']) {
+      const background = resolveReference(destructive[state].$value);
+      assert.equal(exported[state], background);
+      assert.ok(contrastRatio(exported.text, background) >= 4.5, `destructive ${index} ${state} contrast`);
+    }
+    for (const state of ['container', 'containerHover', 'containerPressed']) {
+      const background = resolveReference(destructive[state].$value);
+      assert.equal(exported[state], background);
+      assert.ok(contrastRatio(exported.foreground, background) >= 4.5, `destructive container ${index} ${state} contrast`);
+    }
+    assert.equal(exported.text, resolveReference(destructive.text.$value));
+    assert.equal(exported.foreground, resolveReference(destructive.foreground.$value));
+  }
+  assert.equal(tokens.color.action.destructive, tokens.color.theme.light.action.destructive);
+  for (const token of [
+    '--color-action-destructive-default:',
+    '--color-action-destructive-hover:',
+    '--color-action-destructive-pressed:',
+    '--color-action-destructive-text:',
+    '--color-action-destructive-container:',
+    '--color-action-destructive-containerHover:',
+    '--color-action-destructive-containerPressed:',
+    '--color-action-destructive-foreground:'
+  ]) {
+    assert.ok(css.includes(token), `Expected CSS custom property ${token}`);
+  }
+  assert.match(commonCss, /\.button-primary\.button-destructive[^}]*\{[^}]*background: var\(--color-action-destructive-default\);[^}]*color: var\(--color-action-destructive-text\);/s);
+  assert.match(commonCss, /\.button-primary\.button-destructive:hover[^}]*background: var\(--color-action-destructive-hover\);/);
+  assert.match(commonCss, /\.button-primary\.button-destructive:active[^}]*background: var\(--color-action-destructive-pressed\);/);
+  for (const shape of ['primary', 'tonal', 'elevated', 'secondary', 'text', 'text-neutral', 'icon']) {
+    assert.ok(commonCss.includes(`.button-${shape}.button-destructive`), `Expected destructive ${shape} variant`);
+  }
+  assert.doesNotMatch(commonCss, /\.button-elevated\.button-destructive:not[^}]*border-color:/);
+  assert.match(commonCss, /\.button-secondary\.button-destructive:not[^}]*border-color: var\(--color-action-destructive-default\);/);
+});
+
 test('CSS exports theme variables and opt-in accessible state utilities', () => {
   assert.match(css, /\[data-theme="dark"\]/);
   assert.match(css, /\[data-palette="earth"\]/);
@@ -199,6 +251,8 @@ test('CSS exports theme variables and opt-in accessible state utilities', () => 
 test('button variants use theme-aware semantic tokens for their interaction states', () => {
   for (const selector of [
     '.button-primary:hover:not(:disabled):not([aria-disabled="true"])',
+    '.button-primary.button-destructive:hover:not(:disabled):not([aria-disabled="true"])',
+    '.button-primary.button-destructive:active:not(:disabled):not([aria-disabled="true"])',
     '.button:hover:not(:disabled):not([aria-disabled="true"])',
     '.button:active:not(:disabled):not([aria-disabled="true"])',
     '.button-secondary:hover:not(:disabled):not([aria-disabled="true"])',
@@ -219,6 +273,10 @@ test('button variants use theme-aware semantic tokens for their interaction stat
     'background: var(--color-action-primary-default);',
     'background: var(--color-action-primary-hover);',
     'color: var(--color-action-primary-text);',
+    'background: var(--color-action-destructive-default);',
+    'background: var(--color-action-destructive-hover);',
+    'background: var(--color-action-destructive-pressed);',
+    'color: var(--color-action-destructive-text);',
     'background: var(--color-surface-default);',
     'color: var(--color-text-primary);',
     'border: 1px solid var(--color-border-default);',
